@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+import subprocess
 import sys
 
 from fastapi.testclient import TestClient
@@ -313,3 +315,20 @@ class TestBugFixes:
         # Code and title of the same course give a single answer block
         both = pipeline.process_message("who teaches BAS102 calculus", session_id="bug-title")
         assert both["reply"].count("Instructor:") == 1
+
+    def test_starts_without_any_nltk_data(self) -> None:
+        # Fresh interpreter: the corpora may already be loaded in this one
+        script = (
+            "import nltk\n"
+            "nltk.data.path[:] = []\n"
+            "nltk.download = lambda *args, **kwargs: False\n"
+            "from nlp_engine.pipeline import ClassicalNLPPipeline\n"
+            "bot = ClassicalNLPPipeline(data_dir='data')\n"
+            "print(bot.process_message('prerequisites for AI301')['reply'])\n"
+        )
+        run = subprocess.run(
+            [sys.executable, "-c", script], cwd=PROJECT_ROOT, capture_output=True, encoding="utf-8",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        )
+        assert run.returncode == 0, run.stderr
+        assert "CS301" in run.stdout

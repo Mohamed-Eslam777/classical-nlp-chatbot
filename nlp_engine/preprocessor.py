@@ -6,7 +6,7 @@ import re
 from typing import Any
 
 import nltk
-from nltk.corpus import stopwords, wordnet
+from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 from nltk.tokenize import word_tokenize
 from nltk.util import ngrams
@@ -154,13 +154,15 @@ class TextPreprocessor:
 
     @staticmethod
     def _to_wordnet_pos(treebank_tag: str) -> str:
+        # WordNet's POS constants written literally: reading wordnet.ADJ would load
+        # the corpus and raise LookupError when it is not installed
         if treebank_tag.startswith("J"):
-            return wordnet.ADJ
+            return "a"  # adjective
         if treebank_tag.startswith("V"):
-            return wordnet.VERB
+            return "v"  # verb
         if treebank_tag.startswith("R"):
-            return wordnet.ADV
-        return wordnet.NOUN
+            return "r"  # adverb
+        return "n"  # noun
 
     def _lemmatize(self, token: str, treebank_tag: str) -> str:
         wn_pos = self._to_wordnet_pos(treebank_tag)

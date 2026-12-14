@@ -152,32 +152,28 @@ class ClassicalNLPPipeline:
             corrected_text,
             {c["value"] for c in regex_result["entities"]["course_codes"]},
         )
+
+        # Stages 3 + 4: Preprocessing and Intent Classification
+        prep_result, intent_result, course_codes, is_bare_course_reply = self._analyze(titled_text)
+
+        # A title only names a course when the question is about courses, or when
+        # it is the whole message ("Data Mining", "what about calculus?")
+        if (
+            title_entities
+            and not is_bare_course_reply
+            and intent_result["predicted_intent"] not in DialogueDFA.COURSE_SCOPED_INTENTS
+        ):
+            title_entities = []
+            prep_result, intent_result, course_codes, is_bare_course_reply = self._analyze(
+                corrected_text
+            )
+
         regex_result["entities"]["course_codes"].extend(title_entities)
         regex_result["matches"].extend(title_entities)
 
-        # Stage 3: Consistent Text Preprocessing
-        prep_result = self.preprocessor.preprocess(titled_text)
-
-        # Stage 4: TF-IDF + MultinomialNB + Cosine Similarity Intent Classification
-        intent_result = self.classifier.predict(
-            titled_text,
-            precomputed_model_text=prep_result["model_text"],
-        )
-
         # Stage 5: DFA State Transition
-        # Unique codes in the order the user mentioned them
-        course_codes = [
-            item["value"]
-            for item in self.regex_extractor.extract(titled_text)["entities"]["course_codes"]
-        ]
-        course_codes = list(dict.fromkeys(course_codes))
         dates = [item["value"] for item in regex_result["entities"]["dates"]]
         catalog_overview_requested = bool(self.CATALOG_OVERVIEW_RE.search(corrected_text))
-
-        model_tokens = prep_result["model_text"].split()
-        is_bare_course_reply = bool(course_codes) and all(
-            tok in self.FILLER_COURSE_REPLY_TOKENS for tok in model_tokens
-        )
 
         dfa_transition = dfa.step(
             predicted_intent=intent_result["predicted_intent"],
@@ -229,6 +225,28 @@ class ClassicalNLPPipeline:
             "reply": reply,
             "nlp_trace": nlp_trace,
         }
+
+    def _analyze(self, text: str) -> tuple[dict[str, Any], dict[str, Any], list[str], bool]:
+        """Preprocess and classify ``text``.
+
+        Returns (preprocessing result, intent result, course codes, is bare course reply).
+        """
+        prep_result = self.preprocessor.preprocess(text)
+        intent_result = self.classifier.predict(
+            text,
+            precomputed_model_text=prep_result["model_text"],
+        )
+        # Unique codes in the order the user mentioned them
+        course_codes = list(
+            dict.fromkeys(
+                item["value"]
+                for item in self.regex_extractor.extract(text)["entities"]["course_codes"]
+            )
+        )
+        is_bare_course_reply = bool(course_codes) and all(
+            tok in self.FILLER_COURSE_REPLY_TOKENS for tok in prep_result["model_text"].split()
+        )
+        return prep_result, intent_result, course_codes, is_bare_course_reply
 
     def _generate_response(
         self,

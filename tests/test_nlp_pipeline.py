@@ -332,3 +332,24 @@ class TestBugFixes:
         )
         assert run.returncode == 0, run.stderr
         assert "CS301" in run.stdout
+
+    def test_course_title_in_out_of_scope_question_is_ignored(self, pipeline: ClassicalNLPPipeline) -> None:
+        session = "bug-title-scope"
+        for message in ("how do I join the data mining club", "write a poem about machine learning"):
+            pipeline.reset_session(session)
+            res = pipeline.process_message(message, session_id=session)
+            assert res["nlp_trace"]["intent_prediction"]["predicted_intent"] == "fallback"
+            assert res["nlp_trace"]["extracted_entities"]["course_codes"] == []
+            assert res["nlp_trace"]["dfa_transition"]["course_codes"] == []
+
+        # Bare title reply to the slot-filling prompt
+        pipeline.reset_session(session)
+        pipeline.process_message("What are the prerequisites?", session_id=session)
+        bare = pipeline.process_message("Data Mining", session_id=session)
+        assert bare["nlp_trace"]["dfa_transition"]["course_codes"] == ["AI305"]
+        assert "AI302" in bare["reply"]
+
+        # "what about <title>" keeps the pending intent
+        follow = pipeline.process_message("what about Machine Learning", session_id=session)
+        assert follow["nlp_trace"]["dfa_transition"]["resolved_intent"] == "prerequisite_check"
+        assert "BAS203" in follow["reply"]

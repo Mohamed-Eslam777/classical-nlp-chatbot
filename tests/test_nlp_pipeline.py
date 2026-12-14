@@ -294,3 +294,11 @@ class TestBugFixes:
         pipeline.process_message("goodbye", session_id=session)
         again = pipeline.process_message("when is the exam?", session_id=session)
         assert again["nlp_trace"]["dfa_transition"]["current_state"] == "AWAITING_COURSE_CODE"
+
+    def test_course_code_with_space_for_known_departments_only(self, pipeline: ClassicalNLPPipeline) -> None:
+        res = pipeline.process_message("when is the AI 301 exam", session_id="bug-spaced-code")
+        assert res["nlp_trace"]["extracted_entities"]["course_codes"][0]["value"] == "AI301"
+        assert "22/01/2027" in res["reply"]
+
+        codes = pipeline.regex_extractor.extract("bas 114 in room 301, fee 500")["entities"]["course_codes"]
+        assert [c["value"] for c in codes] == ["BAS114"]

@@ -63,6 +63,16 @@ class RegexExtractor:
     MULTISPACE_RE = re.compile(r"\s+")
     TRAILING_PUNCT_RE = re.compile(r"^\s+|\s+$")
 
+    def __init__(self, departments: set[str] | None = None) -> None:
+        """``departments``: known prefixes that may be written with a space ("AI 301")."""
+        self.course_code_re = self.COURSE_CODE_RE
+        if departments:
+            known = "|".join(sorted(map(re.escape, departments)))
+            self.course_code_re = re.compile(
+                rf"\b(?:(?P<department>[A-Za-z]{{2,4}})-?|(?P<spaced>(?i:{known})) )"
+                r"(?P<number>\d{3})\b"
+            )
+
     def extract(self, raw_text: str) -> dict[str, Any]:
         """Extract all supported entities from ``raw_text`` and produce cleaned text.
 
@@ -137,11 +147,11 @@ class RegexExtractor:
 
         # Extract course codes (e.g., CS101, NLP302, BAS114)
         course_codes: list[dict[str, Any]] = []
-        for m in self.COURSE_CODE_RE.finditer(text):
+        for m in self.course_code_re.finditer(text):
             span = m.span()
             if self._overlaps(span, occupied_spans):
                 continue
-            dept = m.group("department").upper()
+            dept = (m.group("department") or m.group("spaced")).upper()
             number = m.group("number")
             normalized_code = f"{dept}{number}"
             occupied_spans.append(span)

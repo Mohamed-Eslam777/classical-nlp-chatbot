@@ -57,7 +57,8 @@ class ClassicalNLPPipeline:
         self.course_list: list[dict[str, Any]] = []
         self._load_courses()
 
-        self.regex_extractor = RegexExtractor()
+        departments = {re.match(r"[A-Z]+", code).group() for code in self.courses}
+        self.regex_extractor = RegexExtractor(departments=departments)
         self.preprocessor = TextPreprocessor(auto_download_nltk=True)
         self.classifier = IntentClassifier(
             preprocessor=self.preprocessor,

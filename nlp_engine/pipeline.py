@@ -58,7 +58,10 @@ class ClassicalNLPPipeline:
         self._load_courses()
 
         departments = {re.match(r"[A-Z]+", code).group() for code in self.courses}
-        self.regex_extractor = RegexExtractor(departments=departments)
+        self.regex_extractor = RegexExtractor(
+            departments=departments,
+            course_titles={code: c["title"] for code, c in self.courses.items()},
+        )
         self.preprocessor = TextPreprocessor(auto_download_nltk=True)
         self.classifier = IntentClassifier(
             preprocessor=self.preprocessor,
@@ -144,19 +147,30 @@ class ClassicalNLPPipeline:
         )
         corrected_text = spell_result["corrected_text"]
 
+        # Course titles -> codes (after spell correction, so typos are caught too)
+        titled_text, title_entities = self.regex_extractor.replace_course_titles(
+            corrected_text,
+            {c["value"] for c in regex_result["entities"]["course_codes"]},
+        )
+        regex_result["entities"]["course_codes"].extend(title_entities)
+        regex_result["matches"].extend(title_entities)
+
         # Stage 3: Consistent Text Preprocessing
-        prep_result = self.preprocessor.preprocess(corrected_text)
+        prep_result = self.preprocessor.preprocess(titled_text)
 
         # Stage 4: TF-IDF + MultinomialNB + Cosine Similarity Intent Classification
         intent_result = self.classifier.predict(
-            corrected_text,
+            titled_text,
             precomputed_model_text=prep_result["model_text"],
         )
 
         # Stage 5: DFA State Transition
+        # Unique codes in the order the user mentioned them
         course_codes = [
-            item["value"] for item in regex_result["entities"]["course_codes"]
+            item["value"]
+            for item in self.regex_extractor.extract(titled_text)["entities"]["course_codes"]
         ]
+        course_codes = list(dict.fromkeys(course_codes))
         dates = [item["value"] for item in regex_result["entities"]["dates"]]
         catalog_overview_requested = bool(self.CATALOG_OVERVIEW_RE.search(corrected_text))
 

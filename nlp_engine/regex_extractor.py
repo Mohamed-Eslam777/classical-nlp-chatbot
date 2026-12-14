@@ -63,8 +63,25 @@ class RegexExtractor:
     MULTISPACE_RE = re.compile(r"\s+")
     TRAILING_PUNCT_RE = re.compile(r"^\s+|\s+$")
 
-    def __init__(self, departments: set[str] | None = None) -> None:
-        """``departments``: known prefixes that may be written with a space ("AI 301")."""
+    def __init__(
+        self,
+        departments: set[str] | None = None,
+        course_titles: dict[str, str] | None = None,
+    ) -> None:
+        """``departments``: known prefixes that may be written with a space ("AI 301").
+        ``course_titles``: code -> title, so a title can stand in for its code.
+        """
+        # Longest title first so a longer title wins over a shorter one inside it
+        self.title_patterns: list[tuple[str, re.Pattern[str]]] = [
+            (
+                code,
+                re.compile(
+                    r"\b" + r"[\s-]+".join(map(re.escape, title.split())) + r"\b",
+                    re.IGNORECASE,
+                ),
+            )
+            for code, title in sorted((course_titles or {}).items(), key=lambda kv: -len(kv[1]))
+        ]
         self.course_code_re = self.COURSE_CODE_RE
         if departments:
             known = "|".join(sorted(map(re.escape, departments)))
@@ -184,6 +201,36 @@ class RegexExtractor:
             "matches": [m.to_dict() for m in matches],
             "entity_count": len(matches),
         }
+
+    def replace_course_titles(
+        self, text: str, mentioned_codes: set[str]
+    ) -> tuple[str, list[dict[str, Any]]]:
+        """Rewrite course titles in ``text`` to their codes.
+
+        A title whose code is already mentioned ("BAS102 calculus") is left as is.
+        Returns the new text and one course_code entity per replaced title.
+        """
+        found: list[dict[str, Any]] = []
+        for code, pattern in self.title_patterns:
+            if code in mentioned_codes:
+                continue
+            match = pattern.search(text)
+            if not match:
+                continue
+            dept, number = re.match(r"([A-Z]+)(\d+)", code).groups()
+            found.append(
+                ExtractedEntity(
+                    entity_type="course_code",
+                    value=code,
+                    raw_match=match.group(0),
+                    start=match.start(),
+                    end=match.end(),
+                    groups={"department": dept, "number": number},
+                    pattern_name="COURSE_TITLE_RE",
+                ).to_dict()
+            )
+            text = pattern.sub(code, text)
+        return text, found
 
     def validate_strict(self, entity_type: str, candidate: str) -> dict[str, Any]:
         """Validate an entire string against a ^...$ anchored entity pattern."""

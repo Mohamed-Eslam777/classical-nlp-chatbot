@@ -302,3 +302,14 @@ class TestBugFixes:
 
         codes = pipeline.regex_extractor.extract("bas 114 in room 301, fee 500")["entities"]["course_codes"]
         assert [c["value"] for c in codes] == ["BAS114"]
+
+    def test_course_title_maps_to_code(self, pipeline: ClassicalNLPPipeline) -> None:
+        pipeline.reset_session("bug-title")
+        res = pipeline.process_message("prerequisites for Machine Learning", session_id="bug-title")
+        assert res["nlp_trace"]["extracted_entities"]["course_codes"][0]["value"] == "AI302"
+        assert "BAS203" in res["reply"]
+        assert "CS201" in res["reply"]
+
+        # Code and title of the same course give a single answer block
+        both = pipeline.process_message("who teaches BAS102 calculus", session_id="bug-title")
+        assert both["reply"].count("Instructor:") == 1

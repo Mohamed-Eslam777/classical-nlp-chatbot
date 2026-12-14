@@ -267,3 +267,11 @@ class TestDeltaUniversityUpgrades:
         assert "AI302" in body2["reply"]
         assert "CS201" in body2["reply"]
 
+
+
+class TestBugFixes:
+    def test_spell_corrector_keeps_valid_english_words(self, pipeline: ClassicalNLPPipeline) -> None:
+        for word in ("paid", "lost", "fail", "name", "failed"):
+            res = pipeline.spell_corrector.correct_text(word)
+            assert res["corrected_text"] == word
+            assert res["corrections"] == []

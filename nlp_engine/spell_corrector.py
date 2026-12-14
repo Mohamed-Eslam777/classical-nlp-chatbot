@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from typing import Any
 
+from nltk.corpus import wordnet
+
 
 class SpellCorrector:
     """Classical DP Levenshtein spell corrector (insert=1, delete=1, sub=1, match=0).
@@ -183,6 +185,15 @@ class SpellCorrector:
             result["dp_matrix"] = dp
         return result
 
+    @staticmethod
+    def _is_english_word(word: str) -> bool:
+        """True if WordNet knows ``word``, directly or as an inflection (morphy)."""
+        try:
+            return wordnet.morphy(word) is not None
+        except LookupError:
+            # WordNet data unavailable (offline): rely on the domain vocabulary only
+            return False
+
     def correct_word(self, token: str) -> dict[str, Any]:
         """Find closest dictionary word within ``max_distance`` for an OOV token."""
         lower = token.lower()
@@ -191,6 +202,7 @@ class SpellCorrector:
             not self.ALPHA_ONLY_RE.match(lower)
             or lower in self.vocabulary
             or len(lower) <= 1
+            or self._is_english_word(lower)
         ):
             return {
                 "original": token,

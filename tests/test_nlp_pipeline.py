@@ -275,3 +275,22 @@ class TestBugFixes:
             res = pipeline.spell_corrector.correct_text(word)
             assert res["corrected_text"] == word
             assert res["corrections"] == []
+
+    def test_follow_up_reuses_last_course_code(self, pipeline: ClassicalNLPPipeline) -> None:
+        session = "bug-follow-up"
+        pipeline.reset_session(session)
+        # No course mentioned yet: must still ask
+        first = pipeline.process_message("when is the exam?", session_id=session)
+        assert first["nlp_trace"]["dfa_transition"]["current_state"] == "AWAITING_COURSE_CODE"
+
+        pipeline.reset_session(session)
+        pipeline.process_message("Tell me about AI301", session_id=session)
+        follow = pipeline.process_message("when is the exam?", session_id=session)
+        assert follow["nlp_trace"]["dfa_transition"]["current_state"] == "PROVIDING_INFO"
+        assert "AI301" in follow["reply"]
+        assert "22/01/2027" in follow["reply"]
+
+        # Goodbye ends the conversation, so the course is forgotten
+        pipeline.process_message("goodbye", session_id=session)
+        again = pipeline.process_message("when is the exam?", session_id=session)
+        assert again["nlp_trace"]["dfa_transition"]["current_state"] == "AWAITING_COURSE_CODE"

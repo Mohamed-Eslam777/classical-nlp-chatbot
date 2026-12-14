@@ -224,7 +224,7 @@ class ClassicalNLPPipeline:
     ) -> str:
         state = dfa_transition["current_state"]
         resolved_intent = dfa_transition["resolved_intent"]
-        course_codes = [c["value"] for c in regex_entities.get("course_codes", [])]
+        course_codes = dfa_transition["course_codes"]
         student_ids = [s["value"] for s in regex_entities.get("student_ids", [])]
         emails = [e["value"] for e in regex_entities.get("emails", [])]
         dates = [d["value"] for d in regex_entities.get("dates", [])]

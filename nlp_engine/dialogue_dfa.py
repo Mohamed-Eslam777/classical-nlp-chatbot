@@ -157,6 +157,10 @@ class DialogueDFA:
             # to return direct general info without forcing a course code prompt
             if (predicted_intent == "exam_schedule" and has_date) or catalog_overview_requested:
                 return DialogueInputSymbol.INTENT_GENERAL_INFO.value, predicted_intent
+            # Follow-up ("when is the exam?"): the slot is filled from conversation
+            # memory, so the input is equivalent to a query that names the course
+            if self.last_course_code:
+                return DialogueInputSymbol.INTENT_COURSE_QUERY_WITH_CODE.value, predicted_intent
             return DialogueInputSymbol.INTENT_COURSE_QUERY_NO_CODE.value, predicted_intent
 
         if predicted_intent == "fallback":
@@ -190,6 +194,14 @@ class DialogueDFA:
         next_state = self.delta[(previous_state, input_symbol)]
         self.current_state = next_state
 
+        # Courses this turn is about: named explicitly, else recalled from memory
+        active_codes = list(course_codes)
+        if (
+            not active_codes
+            and input_symbol == DialogueInputSymbol.INTENT_COURSE_QUERY_WITH_CODE.value
+        ):
+            active_codes = [self.last_course_code]
+
         if next_state == DialogueState.AWAITING_COURSE_CODE.value:
             if resolved_intent in self.COURSE_SCOPED_INTENTS:
                 self.pending_intent = resolved_intent
@@ -202,6 +214,8 @@ class DialogueDFA:
                 self.pending_intent = None
         elif next_state in (DialogueState.START.value, DialogueState.GOODBYE.value):
             self.pending_intent = None
+            # A finished conversation forgets its course
+            self.last_course_code = None
 
         transition_record = {
             "previous_state": previous_state,
@@ -210,6 +224,7 @@ class DialogueDFA:
             "notation": f"{previous_state} -> {input_symbol} -> {next_state}",
             "resolved_intent": resolved_intent,
             "pending_intent": self.pending_intent,
+            "course_codes": active_codes,
             "is_accepting_state": next_state in self.F,
         }
         self.history.append(

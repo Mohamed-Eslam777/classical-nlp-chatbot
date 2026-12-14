@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta University AI — Student Portal · Classical NLP Pipeline X-Ray</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">ΔAI</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Classical NLP Academic Assistant</h1>
+            <span class="portal-badge">Delta University AI — Student Portal</span>
+          </div>
+          <p class="subtitle">100% Pure Python Classical NLP · Regex · Levenshtein DP · POS &amp; N-Grams · TF-IDF + NB + Cosine · Formal DFA</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div class="telemetry-pills" id="engineStats">
+          <span class="pill pill-muted">Loading engine…</span>
+        </div>
+        <button id="themeToggleBtn" class="btn btn-secondary" type="button" aria-label="Toggle dark or light theme">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Theme</span>
+        </button>
+        <button id="exportReportBtn" class="btn btn-emerald" type="button">Export Trace Report</button>
+        <button id="catalogBtn" class="btn btn-secondary" type="button">AI Course Catalog</button>
+        <button id="resetBtn" class="btn btn-outline" type="button">Reset DFA</button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Chat Interface -->
+      <section class="panel chat-panel" aria-label="Academic Support Chat">
+        <div class="panel-header">
+          <div>
+            <h2>Student Support Chat</h2>
+            <span class="panel-caption">Click any assistant reply to inspect its exact NLP trace in the X-Ray</span>
+          </div>
+          <span class="dfa-mini-badge" id="chatStateBadge">DFA: START</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="quick-chips-bar">
+          <div class="chips-label">Quick-Test Pipeline Scenarios (Delta Faculty of AI)</div>
+          <div class="chips-wrap" id="quickChips">
+            <button type="button" class="chip chip-typo" data-msg="What are the prerequsits for AI301?">
+              <span class="chip-tag">MED Typo</span> prerequsits for AI301
+            </button>
+            <button type="button" class="chip chip-dfa" data-msg="What are the prerequisites?">
+              <span class="chip-tag">DFA Turn 1</span> Ask prerequisites (no code)
+            </button>
+            <button type="button" class="chip chip-dfa2" data-msg="AI305">
+              <span class="chip-tag">DFA Turn 2</span> Reply with AI305
+            </button>
+            <button type="button" class="chip chip-regex" data-msg="Student ID 1234567, email sara@deltauniv.edu.eg — how do I contact support before 14/01/2027?">
+              <span class="chip-tag">Regex Multi</span> ID + Email + Date
+            </button>
+            <button type="button" class="chip chip-neg" data-msg="Why can't I register for AI302?">
+              <span class="chip-tag">Negation + Q</span> Why can't I register?
+            </button>
+            <button type="button" class="chip chip-fallback" data-msg="What is the weather forecast or pizza menu?">
+              <span class="chip-tag">Fallback</span> Out-of-domain test
+            </button>
+          </div>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Ask about AI301, AI302, AI305, CS201, BAS102, GPA (4.0), 75% attendance, or add/drop deadlines..."
+            autocomplete="off"
+            required
+          />
+          <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- Right Column: NLP Pipeline X-Ray -->
+      <aside class="panel xray-panel" aria-label="NLP Pipeline X-Ray">
+        <div class="panel-header">
+          <div>
+            <h2>NLP Pipeline X-Ray</h2>
+            <span class="panel-caption" id="xraySubtitle">Send a message or click a suggestion chip to inspect all 5 classical stages</span>
+          </div>
+          <span class="pill pill-indigo" id="xrayTurnLabel">Idle</span>
+        </div>
+
+        <div class="xray-scroll" id="xrayBody">
+          <!-- 1. Regex Extractor -->
+          <section class="xray-card" id="cardRegex">
+            <div class="card-title-row">
+              <h3><span class="stage-num">01</span> Regex Entity Extraction (<code>re</code>)</h3>
+              <span class="stage-meta" id="regexCountBadge">0 matches</span>
+            </div>
+            <div class="card-content" id="regexContent">
+              <p class="empty-note">Waiting for input…</p>
+            </div>
+          </section>
+
+          <!-- 2. Levenshtein MED Spell Corrector -->
+          <section class="xray-card" id="cardSpell">
+            <div class="card-title-row">
+              <h3><span class="stage-num">02</span> Minimum Edit Distance (Levenshtein DP + Backtrace)</h3>
+              <span class="stage-meta" id="spellCountBadge">0 corrections</span>
+            </div>
+            <div class="card-content" id="spellContent">
+              <p class="empty-note">Waiting for input…</p>
+            </div>
+          </section>
+
+          <!-- 3. Preprocessing Pipeline + POS + N-Grams -->
+          <section class="xray-card" id="cardPreprocess">
+            <div class="card-title-row">
+              <h3><span class="stage-num">03</span> Preprocessing, POS Tags &amp; N-Grams</h3>
+              <span class="stage-meta" id="tokenCountBadge">0 tokens</span>
+            </div>
+            <div class="card-content" id="preprocessContent">
+              <p class="empty-note">Waiting for input…</p>
+            </div>
+          </section>
+
+          <!-- 4. Intent Classification -->
+          <section class="xray-card" id="cardIntent">
+            <div class="card-title-row">
+              <h3><span class="stage-num">04</span> TF-IDF + MultinomialNB + Cosine Similarity</h3>
+              <span class="stage-meta" id="intentBadge">No prediction</span>
+            </div>
+            <div class="card-content" id="intentContent">
+              <p class="empty-note">Waiting for input…</p>
+            </div>
+          </section>
+
+          <!-- 5. Dialogue DFA -->
+          <section class="xray-card" id="cardDfa">
+            <div class="card-title-row">
+              <h3><span class="stage-num">05</span> Dialogue DFA <code>(Q, Σ, δ, q₀, F)</code></h3>
+              <span class="stage-meta" id="dfaStateMeta">q = START</span>
+            </div>
+            <div class="card-content" id="dfaContent">
+              <div class="dfa-states-row" id="dfaStatesDiagram"></div>
+              <div class="dfa-transition-detail" id="dfaTransitionDetail">
+                <p class="empty-note">Initial state <code>q₀ = START</code></p>
+              </div>
+              <div class="dfa-formal-container" id="dfaFormalContainer"></div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Course Catalog Modal -->
+  <div class="modal-backdrop hidden" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="catalogTitle">Delta University Faculty of AI — Course Catalog</h2>
+        <button id="closeCatalogBtn" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="catalogGrid"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

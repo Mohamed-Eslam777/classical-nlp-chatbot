@@ -1,0 +1,388 @@
+{
+  "intents": [
+    {
+      "tag": "greetings",
+      "description": "Welcomes the Delta University Faculty of AI student and introduces assistant capabilities.",
+      "patterns": [
+        "hello",
+        "hi there",
+        "good morning",
+        "good afternoon",
+        "hey academic assistant",
+        "hi can you help me",
+        "greetings",
+        "howdy",
+        "hello bot",
+        "nice to meet you",
+        "good evening",
+        "hey delta ai portal",
+        "is anyone available to help"
+      ],
+      "responses": [
+        "Welcome to the Delta University Faculty of AI — Student Support Portal! Ask me about courses (e.g., AI301, AI302, AI305, CS201, BAS102, NLP302), prerequisites, final exam schedules, office hours, credit-hour registration rules, GPA calculation (4.0 scale), or the 75% attendance policy."
+      ]
+    },
+    {
+      "tag": "course_info",
+      "description": "Provides detailed Delta AI course syllabus, credits, instructor, and schedule.",
+      "patterns": [
+        "tell me about CS101",
+        "what does AI301 cover",
+        "course details for AI302",
+        "how many credit hours is CS201",
+        "describe the course content and syllabus for AI305",
+        "who teaches BAS102 calculus",
+        "give me information about a course",
+        "what is the course description for CS204",
+        "show me the lecture schedule for CS105",
+        "tell me more about course syllabus and credits",
+        "what topics are taught in BAS203",
+        "course overview and instructor details for NLP302",
+        "which courses are offered in the Delta AI catalog"
+      ],
+      "responses": [
+        "I can provide full Delta University Faculty of AI course details including credits, instructor, lecture schedule, and syllabus overview. Please share a course code (such as AI301, AI302, CS201, BAS102, or NLP302)."
+      ]
+    },
+    {
+      "tag": "prerequisite_check",
+      "description": "Checks required prerequisite courses before enrollment.",
+      "patterns": [
+        "what are the prerequisites",
+        "what are the prerequisites for AI301",
+        "do I need any prerequisite before CS201",
+        "check prerequisites for AI302",
+        "which courses must I pass before taking AI305",
+        "are there no prerequisites for BAS102",
+        "why can I not take NLP302 yet",
+        "prerequisite requirements for registration",
+        "can I enroll without passing the prerequisite",
+        "what do I need to complete prior to CS204",
+        "show prerequisite chain for BAS203",
+        "am I eligible to take CS105 without CS101",
+        "tell me the required prior courses"
+      ],
+      "responses": [
+        "To check the exact prerequisites under Faculty of AI bylaws, please tell me the course code (for example, AI301, AI302, AI305, CS201, or NLP302)."
+      ]
+    },
+    {
+      "tag": "exam_schedule",
+      "description": "Provides Delta University final examination dates, times, and hall locations.",
+      "patterns": [
+        "when is the final exam for CS101",
+        "show the exam schedule",
+        "what time is the AI301 exam",
+        "where is my exam hall located",
+        "check final examination timetable",
+        "is there an exam on 14/01/2027",
+        "when are final exams held this semester",
+        "exam date and room for BAS114",
+        "what day is the CS201 final test",
+        "midterm and final exam dates",
+        "where do I sit for the AI302 exam",
+        "give me the examination schedule",
+        "when will the CS204 exam take place"
+      ],
+      "responses": [
+        "Delta University Faculty of AI final examinations run from 10/01/2027 to 26/01/2027 across Delta Central Exam Halls and AI Innovation Halls. Specify a course code (e.g., AI301, CS201) or exam date (DD/MM/YYYY) for your exact slot."
+      ]
+    },
+    {
+      "tag": "registration_rules",
+      "description": "Explains Egyptian credit-hour add/drop periods, GPA-tied credit limits, and enrollment regulations.",
+      "patterns": [
+        "what are the registration rules",
+        "how do I register for courses",
+        "what is the maximum credit hours per semester",
+        "when is the add and drop deadline",
+        "can I register late after classes start",
+        "why can I not register for more than 18 credits",
+        "how many credits are allowed for a full time student",
+        "course enrollment and add drop procedure",
+        "minimum credit load requirement per term",
+        "what happens if I drop a course after the deadline",
+        "can a freshman register without advisor approval",
+        "rules for withdrawing from a course",
+        "is course overload permitted for high GPA students"
+      ],
+      "responses": [
+        "Delta University Credit-Hour Registration Rules: Normal semester load is 12–18 credit hours (max 12–14 credits if CGPA < 2.00; up to 21 credits if CGPA >= 3.00 with Academic Advisor approval). Add/Drop is open during Weeks 1–2 without penalty, and Course Withdrawal (grade W) runs through Week 10."
+      ]
+    },
+    {
+      "tag": "gpa_calculation",
+      "description": "Explains Egyptian 4.00 GPA scale, CGPA formula, and academic standing rules.",
+      "patterns": [
+        "how is GPA calculated",
+        "what is the university grading scale",
+        "explain cumulative GPA formula",
+        "what is the 4.0 grading system",
+        "how is GPA calculated out of 4.0",
+        "how many grade points is an A minus",
+        "what GPA puts a student on academic probation",
+        "how do I convert percentage marks to GPA",
+        "what is the minimum GPA to remain in good standing",
+        "calculate grade point average from credits",
+        "what letter grade corresponds to 3.7",
+        "how does retaking a failed course affect GPA",
+        "is an F zero quality points",
+        "what GPA is required for Dean's Honor List",
+        "tell me about quality points and semester GPA"
+      ],
+      "responses": [
+        "Delta University GPA Scale (out of 4.00): Semester GPA = Sum(Credits × Grade Points) / Attempted Credits. Scale: A+ / A = 4.00 (90%+), A- = 3.70, B+ = 3.30, B = 3.00, B- = 2.70, C+ = 2.30, C = 2.00, C- = 1.70, D+ = 1.30, D = 1.00 (60%), F = 0.00. CGPA < 2.00 triggers an Academic Warning (probation after 4 consecutive terms)."
+      ]
+    },
+    {
+      "tag": "office_hours",
+      "description": "Provides Faculty of AI office hours, building, and room numbers.",
+      "patterns": [
+        "when are office hours for AI301",
+        "where is Dr. Amina Zaki's office",
+        "what time can I meet my professor",
+        "show faculty office hours",
+        "how do I visit the instructor for CS201",
+        "where is room C-202 in the AI building",
+        "professor consultation hours this week",
+        "when is the lecturer available in their office",
+        "office location and consultation time for BAS114",
+        "can I meet the teaching staff outside class",
+        "who is in office room A-305",
+        "instructor office schedule for AI302"
+      ],
+      "responses": [
+        "Faculty of AI instructors hold weekly office hours in the Faculty of AI Building (Wings A, B, and C, Gamasa Campus). Mention a course code (e.g., AI301, AI302, CS201, NLP302) for exact office hours, room, and @example.edu email."
+      ]
+    },
+    {
+      "tag": "tuition_fees",
+      "description": "Details Egyptian university credit-hour tuition rates, payment deadlines, and installment plans.",
+      "patterns": [
+        "how much are the tuition fees",
+        "what is the fee per credit hour",
+        "when is the tuition payment deadline",
+        "can I pay tuition in installments",
+        "what happens if I do not pay fees on time",
+        "are there late payment penalties",
+        "how much does a 3 credit course cost",
+        "where do I pay university tuition bills",
+        "student service and laboratory fees breakdown",
+        "is registration blocked when tuition is unpaid",
+        "accepted payment methods for semester fees",
+        "refund policy after dropping a course"
+      ],
+      "responses": [
+        "Delta University Faculty of AI Tuition & Fees: Credit-hour tuition is billed per registered semester via Delta Smart Portal / Fawry / bank transfer. Students may settle in two 50%/50% installments (prior to Week 2 and prior to Midterm Week 7). Unpaid balances past Week 3 place an administrative hold on exam seating numbers."
+      ]
+    },
+    {
+      "tag": "attendance_policy",
+      "description": "Clarifies the Egyptian university 75% attendance rule, medical excuses, and DN deprivation bar.",
+      "patterns": [
+        "what is the attendance policy",
+        "minimum attendance percentage required",
+        "how many classes can I miss before failing",
+        "what happens if I never attend lectures",
+        "when do I get a DN grade for absence",
+        "how do I submit a medical excuse for absence",
+        "does lab attendance count toward the 75 percent rule",
+        "am I barred from the final exam due to absences",
+        "who approves excused medical absences",
+        "how is lecture absence percentage calculated",
+        "warning threshold for missing too many classes",
+        "are absences not excused without documentation"
+      ],
+      "responses": [
+        "75% Attendance Policy (Faculty of AI Bylaw): Students must attend at least 75% of scheduled lectures, tutorials, and practical labs per course. Reaching 15% absence triggers a first formal warning; exceeding 25% absence results in exam deprivation (DN / Forced Withdrawal) from the final exam. Medical excuses approved by Delta University Medical Center must be submitted within 5 business days."
+      ]
+    },
+    {
+      "tag": "department_info",
+      "description": "Summarizes Faculty of Artificial Intelligence departments and specialization tracks at Delta University.",
+      "patterns": [
+        "tell me about the computer science department",
+        "what departments are in the Faculty of AI",
+        "information on the artificial intelligence department",
+        "which majors and tracks do you offer",
+        "tell me about data science and intelligent systems",
+        "who runs the basic sciences department",
+        "where is the AI and NLP research lab located",
+        "what degree programs can students specialize in",
+        "department overview and academic tracks",
+        "differences between AI and CS tracks",
+        "where are the Faculty of AI labs located",
+        "faculty divisions and specializations"
+      ],
+      "responses": [
+        "Delta University Faculty of Artificial Intelligence (Gamasa Campus) offers specialized B.Sc. programs across Artificial Intelligence & Intelligent Systems, Machine Learning & Data Science, Computer Science & Networking, and Basic & Applied Sciences, equipped with dedicated NLP, Robotics, and GPU Computing Labs."
+      ]
+    },
+    {
+      "tag": "contact_support",
+      "description": "Directs students to Delta University Faculty of AI Student Affairs, Registrar, and IT Helpdesk.",
+      "patterns": [
+        "how do I contact student support",
+        "what is the registrar email address",
+        "my student ID is 1234567 and I need help",
+        "who do I email for portal login issues",
+        "student affairs phone number and desk hours",
+        "I have a technical problem with course registration",
+        "contact academic advising office",
+        "where is the IT helpdesk located",
+        "email support for student account locked",
+        "how can I reach the admissions and records team",
+        "support email and campus help desk hours",
+        "who helps with student ID card replacement"
+      ],
+      "responses": [
+        "Delta University AI Student Support: Student Affairs (ai.affairs@deltauniv.edu.eg, Ground Floor G-102), Registrar & Credit Hours Unit (registrar@deltauniv.edu.eg), IT Smart Portal Helpdesk (helpdesk@deltauniv.edu.eg, Sun–Thu 09:00–16:00), and Hotline 19956."
+      ]
+    },
+    {
+      "tag": "scholarship_aid",
+      "description": "Covers Delta University merit scholarships, high-CGPA tuition waivers, and financial aid.",
+      "patterns": [
+        "are there merit scholarships available",
+        "how do I apply for financial aid",
+        "what GPA is needed for a tuition discount",
+        "does the university offer sibling grants",
+        "when is the scholarship application deadline",
+        "how can I keep my excellence scholarship",
+        "financial support for students in need",
+        "percentage tuition waiver for top ranked students",
+        "who qualifies for athletic or academic awards",
+        "can I lose my scholarship if my GPA drops",
+        "tell me about bursaries and grants",
+        "is financial aid available for continuing students"
+      ],
+      "responses": [
+        "Scholarships & Excellence Waivers: Delta University awards merit tuition discounts based on annual CGPA standing (CGPA >= 3.60 for Excellence Tier, >= 3.85 for Dean's Tier, plus top-ranked cohort honors) as well as sibling and social solidarity grants administered through Student Affairs."
+      ]
+    },
+    {
+      "tag": "academic_calendar",
+      "description": "Provides semester start/end dates, midyear break, and key Egyptian academic calendar deadlines.",
+      "patterns": [
+        "show the academic calendar",
+        "when does the spring semester start",
+        "what are the midterm break dates",
+        "when do classes end this term",
+        "important dates for fall and spring semesters",
+        "when is the last day to withdraw from a course",
+        "university holidays and vacation schedule",
+        "when are final grades published",
+        "start date for summer semester registration",
+        "key deadlines on the yearly calendar",
+        "when is graduation day scheduled",
+        "academic year timeline and term dates"
+      ],
+      "responses": [
+        "Delta University Academic Calendar: Fall lectures end 07/01/2027, Final Exams run 10/01/2027–26/01/2027, Official Results publish 01/02/2027, Midyear Break is 27/01/2027–06/02/2027, and Spring Semester starts 07/02/2027 (Add/Drop closes Week 2)."
+      ]
+    },
+    {
+      "tag": "graduation_requirements",
+      "description": "Explains 136/132 credit-hour B.Sc. AI graduation rules, capstone project, and field training.",
+      "patterns": [
+        "what are the graduation requirements",
+        "how many total credits are required to graduate",
+        "is a senior capstone project mandatory",
+        "how many internship hours do I need before graduating",
+        "minimum cumulative GPA to graduate",
+        "when can I register for graduation project",
+        "credit breakdown for university and major electives",
+        "do I need field training hours to graduate",
+        "requirements to complete my bachelor degree",
+        "checklist for senior students before clearance",
+        "can I graduate with a GPA under 2.0",
+        "how many credits are general education courses"
+      ],
+      "responses": [
+        "Faculty of AI Graduation Requirements: Completion of 132 credit hours (University Requirements, Basic Sciences BAS, Core Computer Science CS, Specialized AI Tracks, and a 6-credit Senior AI Graduation Project) with minimum CGPA >= 2.00 and verified summer field training."
+      ]
+    },
+    {
+      "tag": "library_services",
+      "description": "Covers Delta University Central Library hours and Egyptian Knowledge Bank (EKB) / IEEE access.",
+      "patterns": [
+        "what are the library opening hours",
+        "how many textbooks can I borrow",
+        "how do I access IEEE and ACM digital libraries",
+        "can I book a quiet group study room",
+        "where is the central campus library",
+        "is the library open late during exam weeks",
+        "loan duration and late book return fine",
+        "off campus VPN access for research papers",
+        "printing and scanning services in the library",
+        "how to reserve a textbook on hold",
+        "Egyptian Knowledge Bank EKB and thesis repository access",
+        "library card activation for new students"
+      ],
+      "responses": [
+        "Delta Library & EKB Access: Central Library (Gamasa Campus) is open Sun–Thu 08:30–18:00 (extended to 21:00 during finals). Students may borrow up to 4 textbooks for 14 days and access IEEE Xplore, ACM Digital Library, Springer, and the Egyptian Knowledge Bank (EKB) via university credentials."
+      ]
+    },
+    {
+      "tag": "transcript_verification",
+      "description": "Explains requesting official transcripts, military postponement, and enrollment verification letters.",
+      "patterns": [
+        "how do I request an official transcript",
+        "I need an enrollment verification certificate",
+        "where do I get a stamped grade report",
+        "how long does transcript processing take",
+        "can I get an electronic PDF transcript",
+        "verify student record for my employer",
+        "how much does an official sealed transcript cost",
+        "request letter of good standing from registrar",
+        "notarized academic record for visa application",
+        "how to download unofficial transcript from portal",
+        "who stamps enrollment letters for military or travel",
+        "order copies of my academic transcript"
+      ],
+      "responses": [
+        "Transcript & Enrollment Verification: Unofficial GPA transcripts are viewable anytime on the Delta Student Portal. Official stamped transcripts and enrollment certificates (for travel, internship, or military affairs) are requested at Student Affairs Desk G-102 and issued within 2 working days."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "description": "Closes the conversation politely.",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "thanks that is all I needed",
+        "thank you goodbye",
+        "exit chat",
+        "quit",
+        "have a great day",
+        "catch you later",
+        "done for now thanks",
+        "no more questions bye",
+        "talk to you later"
+      ],
+      "responses": [
+        "You're welcome! Wishing you great success this semester at Delta University Faculty of AI. Goodbye!"
+      ]
+    },
+    {
+      "tag": "fallback",
+      "description": "Handles out-of-domain, unrecognized, or ambiguous messages.",
+      "patterns": [
+        "what is the weather forecast today",
+        "tell me a funny joke",
+        "who won the football match last night",
+        "order me a pepperoni pizza",
+        "what movie should I watch tonight",
+        "translate this sentence to spanish",
+        "give me stock market predictions",
+        "play some music please",
+        "what is the capital of france",
+        "write a poem about robots"
+      ],
+      "responses": [
+        "I didn't recognize a Delta University academic topic in that message. I can help with courses (e.g., AI301, AI302, AI305, CS201, BAS102, NLP302), prerequisites, exam dates, office hours, GPA (4.0 scale), 75% attendance rules, registration add/drop deadlines, and student affairs support."
+      ]
+    }
+  ]
+}
